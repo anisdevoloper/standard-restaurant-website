@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>মেজবান বাড়ি — রেস্টুরেন্ট, ঢাকা | বিরিয়ানি, কাবাব ও সেট মেনু</title>
 <meta name="description" content="মেজবান বাড়ি রেস্টুরেন্ট — কাচ্চি বিরিয়ানি, মোরগ পোলাও, কাবাব ও পরিবার সেট মেনু। অনলাইনে অর্ডার করুন, টেবিল বুক করুন।">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2314532d'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23c9972f' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23c9972f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +15,7 @@ html{scroll-behavior:smooth}
 body{font-family:'Hind Siliguri',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;width:100%}
 section{padding:56px 0;content-visibility:auto}
 .kicker{color:var(--gold);font-weight:700;letter-spacing:.06em;font-size:.85rem;text-transform:uppercase}
 h2{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.25;margin:6px 0 10px}
@@ -36,14 +37,12 @@ nav.main a:hover{color:#f3d38a;border-color:var(--gold)}
 .lang{display:flex;border:1px solid rgba(255,255,255,.5);border-radius:999px;overflow:hidden;flex:none}
 .lang button{background:transparent;color:#fff;border:0;padding:4px 10px;font-family:inherit;font-weight:700;cursor:pointer;font-size:.8rem;min-height:28px}
 .lang button.on{background:var(--gold)}
-.cart-btn{position:relative;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;padding:7px 12px;cursor:pointer;font-family:inherit;font-weight:700;flex:none}
-.cart-btn .n{position:absolute;top:-8px;right:-8px;background:var(--gold);color:#fff;border-radius:50%;width:20px;height:20px;font-size:.75rem;display:grid;place-items:center}
 .burger{display:none;background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:9px;width:42px;height:40px;font-size:1.25rem;cursor:pointer;flex:none}
 /* hero */
 .hero{position:relative;color:#fff;padding:0}
 .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,35,20,.88),rgba(10,35,20,.45) 60%,rgba(10,35,20,.15))}
-.hero .inner{position:relative;padding:84px 0 72px;max-width:620px}
+.hero .inner{position:relative;padding:84px 0 72px;max-width:640px}
 .open-badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:5px 14px;border-radius:999px;font-size:.88rem}
 .dot{width:8px;height:8px;border-radius:50%;background:#7ee787}
 .hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.2;margin:16px 0 12px}
@@ -73,8 +72,6 @@ nav.main a:hover{color:#f3d38a;border-color:var(--gold)}
 .dish p{color:var(--muted);font-size:.92rem;min-height:2.6em}
 .dish .row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
 .price{font-weight:700;font-size:1.15rem;color:var(--green)}
-.add{background:var(--gold);color:#fff;border:0;border-radius:9px;padding:9px 16px;font-family:inherit;font-weight:700;cursor:pointer}
-.add:hover{background:#a87e24}
 /* packages */
 .pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .pack{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;position:relative}
@@ -120,21 +117,6 @@ footer{background:var(--green);color:#dcebe0;padding:48px 0 0}
 footer h4{color:#fff;margin-bottom:12px}
 footer li{list-style:none;padding:4px 0}
 .copy{border-top:1px solid rgba(255,255,255,.2);padding:16px 0;text-align:center;font-size:.9rem}
-/* cart drawer */
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:70;display:none}
-.overlay.open{display:block}
-.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(380px,92vw);background:#fff;z-index:80;transform:translateX(105%);transition:.3s;display:flex;flex-direction:column;box-shadow:-12px 0 36px rgba(0,0,0,.25)}
-.drawer.open{transform:none}
-.drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px;border-bottom:1px solid var(--line)}
-.drawer header button{background:none;border:0;font-size:1.4rem;cursor:pointer}
-.cart-items{flex:1;overflow:auto;padding:16px 18px}
-.ci{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line)}
-.qty{display:inline-flex;gap:8px;align-items:center}
-.qty button{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);background:var(--cream);cursor:pointer;font-weight:700}
-.drawer footer{padding:18px;border-top:1px solid var(--line);background:#fff;color:var(--ink)}
-.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;margin-bottom:14px}
-.drawer .btn{width:100%;text-align:center}
-.empty{color:var(--muted);text-align:center;padding:40px 0}
 .wa-float{position:fixed;right:16px;bottom:16px;z-index:65;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
 .wa-float svg{width:30px;height:30px;fill:#fff}
 .reveal{opacity:0;transform:translateY(22px);transition:.6s}
@@ -156,13 +138,11 @@ footer li{list-style:none;padding:4px 0}
 <style>/* mobile header + overflow fix */
 html,body{overflow-x:clip;max-width:100%}
 img,video,iframe{max-width:100%}
-.wrap{max-width:100%;box-sizing:border-box}
 @media(max-width:900px){
 .nav{gap:8px;flex-wrap:nowrap;width:100%}
 .logo{margin-right:auto;min-width:0;white-space:nowrap}
 .logo small{display:none}
 .lang{flex:none}.lang button{padding:4px 8px;font-size:12px}
-.cart-btn{flex:none}
 .burger,#menuBtn,.menu-btn{flex:none;margin-left:0}
 nav.main{left:12px;right:12px;max-width:calc(100vw - 24px);box-sizing:border-box}
 }
@@ -180,19 +160,18 @@ nav.main{left:12px;right:12px;max-width:calc(100vw - 24px);box-sizing:border-box
     <a href="#reviews" data-bn="মতামত" data-en="Reviews"></a>
     <a href="#contact" data-bn="যোগাযোগ" data-en="Contact"></a>
   </nav>
+  <button class="burger" id="burger" aria-label="মেনু খুলুন" aria-expanded="false">☰</button>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="bn" class="on">বাং</button>
     <button type="button" data-lang="en">EN</button>
   </div>
-  <button class="cart-btn" id="cartOpen" aria-label="কার্ট"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="n" id="cartCount">০</span></button>
-  <button class="burger" id="burger" aria-label="মেনু খুলুন" aria-expanded="false">☰</button>
 </div></div></header>
 
 <header class="hero" id="home">
   <img class="bg" fetchpriority="high" src="https://anisdevoloper.github.io/basic-restaurant-website/assets/img-2.webp" alt="কাচ্চি বিরিয়ানি ও চিকেন রোস্টসহ সাজানো খাবারের টেবিল">
   <div class="shade"></div>
   <div class="wrap"><div class="inner">
-    <span class="open-badge"><span class="dot"></span><span data-bn="এখন খোলা আছে · রাত ১১টা পর্যন্ত" data-en="Open now · till 11 PM"></span></span>
+    <span class="open-badge"><span class="dot"></span><span id="openText"></span></span>
     <h1><span data-bn="মেজবানির স্বাদ," data-en="The taste of a feast,"></span><br><em data-bn="প্রতিদিনের টেবিলে" data-en="on your everyday table"></em></h1>
     <p data-bn="কাচ্চি বিরিয়ানি, মোরগ পোলাও আর কয়লার কাবাব — পরিবার নিয়ে বসুন, কিংবা বাসায় অর্ডার করুন।" data-en="Kacchi biryani, morog polao and charcoal kebabs — dine with family, or order at home."></p>
     <div class="cta">
@@ -225,8 +204,8 @@ nav.main{left:12px;right:12px;max-width:calc(100vw - 24px);box-sizing:border-box
 <section id="menu"><div class="wrap">
   <div class="sec-head reveal">
     <span class="kicker" data-bn="মেনু ও দাম" data-en="Menu & prices"></span>
-    <h2 data-bn="পছন্দের পদ কার্টে যোগ করুন" data-en="Add your favourites to cart"></h2>
-    <p data-bn="কার্ট থেকে এক চাপে WhatsApp-এ অর্ডার পাঠান।" data-en="Send your order on WhatsApp in one tap from the cart."></p>
+    <h2 data-bn="আমাদের পছন্দের পদ" data-en="Our favourite dishes"></h2>
+    <p data-bn="পছন্দের পদ বেছে WhatsApp বা ফোনে অর্ডার করুন।" data-en="Pick your dish and order on WhatsApp or by phone."></p>
   </div>
   <div class="tabs" id="tabs"></div>
   <div class="menu-grid" id="menuGrid"></div>
@@ -317,15 +296,6 @@ nav.main{left:12px;right:12px;max-width:calc(100vw - 24px);box-sizing:border-box
   <div class="copy" data-bn="© ২০২৬ মেজবান বাড়ি। সর্বস্বত্ব সংরক্ষিত।" data-en="© 2026 Mezban Bari. All rights reserved."></div>
 </div></footer>
 
-<div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="কার্ট">
-  <header><b data-bn="আপনার কার্ট" data-en="Your cart"></b><button id="cartClose" aria-label="বন্ধ করুন">✕</button></header>
-  <div class="cart-items" id="cartItems"></div>
-  <footer>
-    <div class="total"><span data-bn="সর্বমোট" data-en="Total"></span><span id="cartTotal">৳০</span></div>
-    <button class="btn btn-green" id="waOrder" data-bn="WhatsApp-এ অর্ডার করুন" data-en="Order on WhatsApp"></button>
-  </footer>
-</aside>
 
 <div class="lightbox" id="lightbox"><button id="lbClose" aria-label="বন্ধ করুন">✕</button><img loading="lazy" decoding="async" id="lbImg" alt=""></div>
 
@@ -340,18 +310,18 @@ var lang='bn';
 var T={
  all:{bn:'সব',en:'All'},biryani:{bn:'বিরিয়ানি',en:'Biryani'},kebab:{bn:'কাবাব',en:'Kebab'},
  main:{bn:'মেইন কোর্স',en:'Main Course'},dessert:{bn:'ডেজার্ট ও পানীয়',en:'Dessert & Drinks'},
- add:{bn:'কার্টে যোগ করুন',en:'Add to Cart'},empty:{bn:'কার্ট খালি — মেনু থেকে পদ যোগ করুন।',en:'Cart is empty — add dishes from the menu.'}
+ order:{bn:'WhatsApp-এ অর্ডার',en:'Order on WhatsApp'}
 };
 var MENU=[
  {id:1,cat:'biryani',img:B+'img-3.webp',price:320,bn:'কাচ্চি বিরিয়ানি',en:'Kacchi Biryani',dbn:'খাসির মাংস, আলু ও বাসমতির দম বিরিয়ানি, সঙ্গে সালাদ।',den:'Mutton, potato and basmati dum biryani with salad.'},
  {id:2,cat:'biryani',img:B+'img-5.webp',price:280,bn:'মোরগ পোলাও',en:'Morog Polao',dbn:'ঘি-ভাজা মুরগির রোস্টসহ সুগন্ধি পোলাও।',den:'Fragrant polao with ghee-roasted chicken.'},
  {id:3,cat:'biryani',img:P+'img-1.webp',price:350,bn:'মাটন বিরিয়ানি স্পেশাল',en:'Mutton Biryani Special',dbn:'কাঁসার থালায় মাটন বিরিয়ানি, ডিম ও রায়তা।',den:'Mutton biryani on a brass plate with egg and raita.'},
  {id:4,cat:'kebab',img:B+'img-4.webp',price:260,bn:'চিকেন টিক্কা কাবাব',en:'Chicken Tikka Kebab',dbn:'কয়লার আগুনে সেঁকা টিক্কা, সঙ্গে নান ও চাটনি।',den:'Charcoal-grilled tikka with naan and chutney.'},
- {id:5,cat:'kebab',img:B+'img-2.webp',price:420,bn:'মিক্সড কাবাব প্ল্যাটার',en:'Mixed Kebab Platter',dbn:'চিকেন, বিফ ও শিক কাবাবের মিশ্র প্ল্যাটার (২ জনের)।',den:'Chicken, beef and shik kebab platter for two.'},
- {id:6,cat:'main',img:B+'img-2.webp',price:380,bn:'মেজবানি গরুর মাংস',en:'Mezbani Beef',dbn:'চট্টগ্রামের ঐতিহ্যবাহী ঝাল মেজবানি মাংস, সাদা ভাতসহ।',den:'Traditional spicy Chattogram mezbani beef with rice.'},
- {id:7,cat:'main',img:B+'img-5.webp',price:300,bn:'চিকেন রোস্ট ও পোলাও',en:'Chicken Roast & Polao',dbn:'বিয়ে-বাড়ির স্টাইলে রোস্ট, পোলাও ও সালাদ।',den:'Wedding-style roast with polao and salad.'},
+ {id:5,cat:'kebab',img:P+'img-9.webp',price:420,bn:'মিক্সড কাবাব প্ল্যাটার',en:'Mixed Kebab Platter',dbn:'চিকেন, বিফ ও শিক কাবাবের মিশ্র প্ল্যাটার (২ জনের)।',den:'Chicken, beef and shik kebab platter for two.'},
+ {id:6,cat:'main',img:P+'img-15.webp',price:380,bn:'মেজবানি গরুর মাংস',en:'Mezbani Beef',dbn:'চট্টগ্রামের ঐতিহ্যবাহী ঝাল মেজবানি মাংস, সাদা ভাতসহ।',den:'Traditional spicy Chattogram mezbani beef with rice.'},
+ {id:7,cat:'main',img:P+'img-7.webp',price:300,bn:'চিকেন রোস্ট ও পোলাও',en:'Chicken Roast & Polao',dbn:'বিয়ে-বাড়ির স্টাইলে রোস্ট, পোলাও ও সালাদ।',den:'Wedding-style roast with polao and salad.'},
  {id:8,cat:'dessert',img:B+'img-6.webp',price:150,bn:'স্পেশাল ফালুদা',en:'Special Faluda',dbn:'আইসক্রিম, সেমাই ও ফলের রয়েল ফালুদা।',den:'Royal faluda with ice cream, vermicelli and fruit.'},
- {id:9,cat:'dessert',img:B+'img-6.webp',price:80,bn:'বোরহানি',en:'Borhani',dbn:'বিরিয়ানির সঙ্গে মানানসই মসলাদার বোরহানি।',den:'Spiced borhani, perfect with biryani.'}
+ {id:9,cat:'dessert',img:P+'img-21.webp',price:80,bn:'বোরহানি',en:'Borhani',dbn:'বিরিয়ানির সঙ্গে মানানসই মসলাদার বোরহানি।',den:'Spiced borhani, perfect with biryani.'}
 ];
 var PACKS=[
  {bn:'কাপল প্যাকেজ',en:'Couple Package',price:899,hot:false,items:{bn:['কাচ্চি বিরিয়ানি (২টি)','চিকেন টিক্কা কাবাব','বোরহানি (২ গ্লাস)','ফালুদা (২টি)'],en:['Kacchi biryani (2)','Chicken tikka kebab','Borhani (2 glasses)','Faluda (2)']}},
@@ -370,14 +340,13 @@ var FAQS=[
  {q:{bn:'পরিবার নিয়ে বসার আলাদা জায়গা আছে কি?',en:'Is there separate family seating?'},a:{bn:'হ্যাঁ, পরিবারের জন্য আলাদা জোন আছে। বুকিংয়ের সময় জানিয়ে দিলেই হবে।',en:'Yes, we have a separate family zone. Just mention it when booking.'}}
 ];
 var GAL=[B+'img-2.webp',P+'img-2.webp',B+'img-3.webp',B+'img-4.webp',P+'img-3.webp',B+'img-5.webp',B+'img-6.webp',P+'img-1.webp'];
-var cart={};
 function bnNum(n){return lang==='bn'?String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];}):String(n);}
 function money(n){return '৳'+bnNum(n.toLocaleString('en-IN'));}
 function applyLang(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-bn]').forEach(function(el){el.textContent=el.dataset[lang];});
   document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===lang);});
-  renderTabs();renderMenu(currentCat);renderPacks();renderReviews();renderFaq();renderCart();
+  renderTabs();renderMenu(currentCat);renderPacks();renderReviews();renderFaq();updateOpenBadge();
 }
 var currentCat='all';
 function renderTabs(){
@@ -394,8 +363,7 @@ function renderMenu(cat){
   document.getElementById('menuGrid').innerHTML=items.map(function(m){
     return '<article class="dish"><img loading="lazy" decoding="async" src="'+m.img+'" alt="'+m[lang]+'">'
       +'<div class="body"><h3>'+m[lang]+'</h3><p>'+(lang==='bn'?m.dbn:m.den)+'</p>'
-      +'<div class="row"><span class="price">'+money(m.price)+'</span>'
-      +'<button class="add" onclick="addCart('+m.id+')">'+T.add[lang]+'</button></div></div></article>';
+      +'<div class="row"><span class="price">'+money(m.price)+'</span></div></div></article>';
   }).join('');
 }
 function renderPacks(){
@@ -404,7 +372,7 @@ function renderPacks(){
       +(p.hot?'<span class="tag">'+(lang==='bn'?'সবচেয়ে জনপ্রিয়':'Most popular')+'</span>':'')
       +'<h3>'+p[lang]+'</h3><div class="pp">'+money(p.price)+'</div><ul>'
       +p.items[lang].map(function(x){return '<li>'+x+'</li>';}).join('')
-      +'</ul><button class="btn btn-green" style="width:100%" onclick="addPack('+i+')">'+T.add[lang]+'</button></article>';
+      +'</ul><a class="btn btn-green" style="width:100%;text-align:center" target="_blank" rel="noopener" href="https://wa.me/8801811227735?text='+encodeURIComponent((lang==='bn'?'আসসালামু আলাইকুম, ':'Hello, ')+p[lang]+' ('+money(p.price)+') '+(lang==='bn'?'অর্ডার করতে চাই।':'— I want to order this package.'))+'">'+T.order[lang]+'</a></article>';
   }).join('');
 }
 function renderReviews(){
@@ -432,39 +400,6 @@ document.querySelectorAll('#gal img').forEach(function(img){
 document.getElementById('lbClose').onclick=function(){document.getElementById('lightbox').classList.remove('open');};
 document.getElementById('lightbox').onclick=function(e){if(e.target===this)this.classList.remove('open');};
 
-function addCart(id){cart['m'+id]=(cart['m'+id]||0)+1;renderCart();openCart();}
-function addPack(i){cart['p'+i]=(cart['p'+i]||0)+1;renderCart();openCart();}
-function cartLines(){
-  return Object.keys(cart).map(function(k){
-    var item=k[0]==='m'?MENU.filter(function(m){return m.id==k.slice(1);})[0]:PACKS[k.slice(1)];
-    return {key:k,name:item[lang],price:item.price,qty:cart[k]};
-  });
-}
-function renderCart(){
-  var lines=cartLines(),count=0,total=0;
-  lines.forEach(function(l){count+=l.qty;total+=l.price*l.qty;});
-  document.getElementById('cartCount').textContent=bnNum(count);
-  document.getElementById('cartTotal').textContent=money(total);
-  document.getElementById('cartItems').innerHTML=lines.length?lines.map(function(l){
-    return '<div class="ci"><div><b>'+l.name+'</b><br><small>'+money(l.price)+'</small></div>'
-      +'<div class="qty"><button onclick="chgQty(\''+l.key+'\',-1)">−</button><span>'+bnNum(l.qty)+'</span>'
-      +'<button onclick="chgQty(\''+l.key+'\',1)">+</button></div>'
-      +'<b>'+money(l.price*l.qty)+'</b></div>';
-  }).join(''):'<div class="empty">'+T.empty[lang]+'</div>';
-}
-function chgQty(k,d){cart[k]+=d;if(cart[k]<=0)delete cart[k];renderCart();}
-function openCart(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('open');}
-function closeCart(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open');}
-document.getElementById('cartOpen').onclick=openCart;
-document.getElementById('cartClose').onclick=closeCart;
-document.getElementById('overlay').onclick=closeCart;
-document.getElementById('waOrder').onclick=function(){
-  var lines=cartLines();if(!lines.length)return;
-  var total=0,msg=(lang==='bn'?'আসসালামু আলাইকুম, মেজবান বাড়ি থেকে অর্ডার করতে চাই:\n':'Hello, I want to order from Mezban Bari:\n');
-  lines.forEach(function(l){total+=l.price*l.qty;msg+='• '+l.name+' × '+l.qty+' = ৳'+(l.price*l.qty)+'\n';});
-  msg+=(lang==='bn'?'সর্বমোট: ৳':'Total: ৳')+total;
-  window.open('https://wa.me/8801811227735?text='+encodeURIComponent(msg),'_blank');
-};
 document.getElementById('bookForm').onsubmit=function(e){
   e.preventDefault();
   var msg=(lang==='bn'?'আসসালামু আলাইকুম, টেবিল বুক করতে চাই।\n':'Hello, I want to book a table.\n')
@@ -495,6 +430,13 @@ var io=new IntersectionObserver(function(es){
   es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});
 },{threshold:.12});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+function updateOpenBadge(){
+  var h=new Date().getHours(),open=h>=11&&h<23,el=document.getElementById('openText');
+  if(!el)return;
+  el.textContent=open?(lang==='bn'?'এখন খোলা আছে · রাত ১১টা পর্যন্ত':'Open now · till 11 PM')
+                     :(lang==='bn'?'এখন বন্ধ · কাল সকাল ১১টায় খুলবে':'Closed now · opens tomorrow 11 AM');
+  var dot=document.querySelector('.open-badge .dot');if(dot)dot.style.background=open?'#7ee787':'#f87171';
+}
 applyLang();
 </script>
 </body>
