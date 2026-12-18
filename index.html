@@ -153,11 +153,25 @@ footer li{list-style:none;padding:4px 0}
 }
 @media(max-width:560px){.menu-grid,.pack-grid,.rev-grid{grid-template-columns:1fr}.frow{grid-template-columns:1fr}.logo{font-size:1.08rem}}
 </style>
+<style>/* mobile header + overflow fix */
+html,body{overflow-x:clip;max-width:100%}
+img,video,iframe{max-width:100%}
+.wrap{max-width:100%;box-sizing:border-box}
+@media(max-width:900px){
+.nav{gap:8px;flex-wrap:nowrap;width:100%}
+.logo{margin-right:auto;min-width:0;white-space:nowrap}
+.logo small{display:none}
+.lang{flex:none}.lang button{padding:4px 8px;font-size:12px}
+.cart-btn{flex:none}
+.burger,#menuBtn,.menu-btn{flex:none;margin-left:0}
+nav.main{left:12px;right:12px;max-width:calc(100vw - 24px);box-sizing:border-box}
+}
+</style>
 </head>
 <body>
 
 <header class="site"><div class="wrap"><div class="nav">
-  <a class="logo" href="#home"><span class="mark">🍽</span><span><span data-bn="মেজবান বাড়ি" data-en="Mezban Bari"></span><small>MEZBAN BARI · DHAKA</small></span></a>
+  <a class="logo" href="#home"><span class="mark">🍽</span><span><span data-bn="মেজবান বাড়ি" data-en="Mezban Bari"></span><small>MEZBAN BARI</small></span></a>
   <nav class="main" id="mainNav">
     <a href="#home" data-bn="হোম" data-en="Home"></a>
     <a href="#menu" data-bn="মেনু" data-en="Menu"></a>
