@@ -479,10 +479,12 @@ function updateOpenBadge(){
   var h=new Date().getHours(),open=h>=11&&h<23,el=document.getElementById('openText');
   if(!el)return;
   el.textContent=open?(lang==='bn'?'এখন খোলা আছে · রাত ১১টা পর্যন্ত':'Open now · till 11 PM')
-                     :(lang==='bn'?'এখন বন্ধ · কাল সকাল ১১টায় খুলবে':'Closed now · opens tomorrow 11 AM');
+    :h<11?(lang==='bn'?'এখন বন্ধ · আজ সকাল ১১টায় খুলবে':'Closed now · opens today 11 AM')
+         :(lang==='bn'?'এখন বন্ধ · কাল সকাল ১১টায় খুলবে':'Closed now · opens tomorrow 11 AM');
   var dot=document.querySelector('.open-badge .dot');if(dot)dot.style.background=open?'#7ee787':'#f87171';
 }
 applyLang();
+setInterval(updateOpenBadge,60000);
 </script>
 </body>
 </html>
